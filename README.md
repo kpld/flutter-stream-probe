@@ -3,6 +3,7 @@
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 [![Flutter CI](https://github.com/kpld/flutter-stream-probe/actions/workflows/ci.yml/badge.svg)](https://github.com/kpld/flutter-stream-probe/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **StreamProbe is a Flutter streaming player and diagnostics tool. The UI is Flutter; playback runs on a hand-written Android Media3 layer bridged via Platform Channels — no player plugin.**
 
@@ -181,3 +182,9 @@ flutter build apk --release --split-per-abi
 - Optional `ijkplayer` engine toggle for private/custom protocols
 - Structured JSON diagnostic session log export
 - Picture-in-Picture (PiP)
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
