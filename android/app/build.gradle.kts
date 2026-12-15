@@ -34,6 +34,10 @@ val hasReleaseSigning = !releaseStoreFilePath.isNullOrBlank() &&
     !releaseKeyPassword.isNullOrBlank() &&
     File(releaseStoreFilePath).exists()
 
+val isReleaseBuildRequested = gradle.startParameter.taskNames.any {
+    it.contains("Release", ignoreCase = true)
+}
+
 android {
     namespace = "com.streamprobe.streamprobe"
     compileSdk = flutter.compileSdkVersion
@@ -67,13 +71,13 @@ android {
         release {
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
-            } else if (System.getenv("CI") == "true") {
+            } else if (System.getenv("CI") == "true" && isReleaseBuildRequested) {
                 throw GradleException(
                     "Release signing config is missing in CI. Configure ANDROID_KEYSTORE_BASE64, " +
                         "ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD secrets."
                 )
             } else {
-                // Local dev fallback only when android/key.properties is absent.
+                // Fallback for Debug CI builds or local dev without android/key.properties.
                 signingConfig = signingConfigs.getByName("debug")
             }
         }
