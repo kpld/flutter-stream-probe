@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-[![Flutter CI](https://github.com/kpld/flutter-stream-probe/actions/workflows/ci.yml/badge.svg)](https://github.com/kpld/flutter-stream-probe/actions/workflows/ci.yml)
+[![Flutter CI](https://github.com/kpld/flutter-stream-probe/workflows/Flutter%20CI/badge.svg)](https://github.com/kpld/flutter-stream-probe/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **StreamProbe 是一款面向开发者和集成商的 Flutter 流媒体播放器与诊断探针：界面采用 Flutter 构建，播放引擎基于手写 Android 原生 Media3（ExoPlayer）层并通过 Platform Channel 桥接——不依赖任何现成 Flutter 播放器插件。**
