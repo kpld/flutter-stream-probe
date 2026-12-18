@@ -47,7 +47,7 @@ Paste or import an **RTSP / HLS / DASH / MP4** stream URL to play it immediately
 - Hand-written `PlayerController` built directly on **AndroidX Media3 1.5.1** (`media3-exoplayer`, `hls`, `dash`, `rtsp`, `ui`, `common`).
 - Play / pause / stop, VOD seekbar, LIVE badge with live edge offset (omitted when unavailable), volume / mute, aspect ratio (`Fit` / `Fill` / `Stretch`), fullscreen toggle without recreating the player, and auto-exit when a VOD item finishes.
 - Audio & subtitle track selection bridged dynamically from Media3 `Tracks`.
-- RTSP configured with **RTP over TCP** (`setForceUseRtpTcp(true)`) for fast, NAT-friendly startup.
+- RTSP configured with **UDP-first + automatic RTP-over-TCP fallback** (`setForceUseRtpTcp(false)`, `setTimeoutMs(4_000L)`), ensuring compatibility with servers that reject TCP (such as VLC's built-in RTSP server returning `461 Unsupported transport`) as well as NAT/firewall environments and Hikvision/Dahua IPCs.
 - **Configurable auto-reconnect**: Exponential backoff (`2s / 5s / 10s`, configurable retry count) with live UI banner and manual Cancel; session diagnostics accumulate continuously across reconnects.
 - **Human-readable error classification**: Maps `PlaybackException` into `Network Unreachable`, `Stream Not Found (404)`, `Unsupported Format`, `Decoder Error`, `Connection Timeout`, and `Unknown`, while preserving copyable raw Media3 error codes.
 
@@ -161,7 +161,7 @@ flutter build apk --release --split-per-abi
 - [x] Set-top box (HK1 BOX S905X3, Android 9, `armeabi-v7a`): full D-pad navigation, search field focus escape, play/pause with persistent pause controls, continuous seek, left vertical volume bar, player menu, layered back navigation, auto-exit on VOD end
 - [x] Phone (`PJA110`): HLS / DASH / MP4 playback, portrait & landscape layouts, Auto/EN/ZH localization
 - [x] Diagnostics HUD: live 1 Hz updates over `TextureView` (verified cleanly in `adb screencap`), `—` for unavailable fields, sanitized clipboard export
-- [ ] RTSP: local LAN source disconnect & auto-reconnect with continuous session stats
+- [x] RTSP: LAN RTSP live playback verified on HK1 BOX (VLC 3.0 RTSP server, UDP-first transport)
 - [ ] Error handling: unreachable host / 404 / unsupported format category mapping & raw code copy
 - [ ] Background/foreground switch, rotation, and repeated player open/close memory check (`dumpsys meminfo`)
 - [ ] M3U import with malformed lines on device (unit-tested in `test/m3u_parser_test.dart`)

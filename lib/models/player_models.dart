@@ -210,7 +210,11 @@ class PlayerStats {
       audioChannelCount != null ? '$audioChannelCount ch' : kEmptyMetric;
 
   String get bufferedDurationText =>
-      bufferedDurationMs != null ? '${(bufferedDurationMs! / 1000).toStringAsFixed(1)} s' : kEmptyMetric;
+      (bufferedDurationMs != null &&
+              bufferedDurationMs! >= 0 &&
+              bufferedDurationMs! <= 86400000)
+          ? '${(bufferedDurationMs! / 1000).toStringAsFixed(1)} s'
+          : kEmptyMetric;
 
   String get totalBufferDurationText => totalBufferDurationMs != null
       ? '${(totalBufferDurationMs! / 1000).toStringAsFixed(1)} s'

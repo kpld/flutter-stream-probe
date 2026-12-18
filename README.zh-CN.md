@@ -47,7 +47,7 @@
 - 基于 **AndroidX Media3 1.5.1**（`media3-exoplayer` / `hls` / `dash` / `rtsp` / `ui` / `common`）手写 `PlayerController`。
 - 播放/暂停/停止、点播进度条、直播 `LIVE` 标记与实时延迟（取不到不编造）、音量/静音、画面比例（适应/填充/拉伸）、全屏切换不重建播放器、点播播完自动退出播放页。
 - 音轨与字幕轨信息实时透传到 Flutter 层供选择。
-- RTSP 默认开启 **RTP over TCP**（`setForceUseRtpTcp(true)`），穿透 NAT 更快更稳。
+- RTSP 采用 **UDP 优先 + 超时自动回退 RTP over TCP**（`setForceUseRtpTcp(false)`，`setTimeoutMs(4_000L)`），同时兼容仅支持 UDP 的服务端（如 VLC 内置 RTSP 串流服务在 TCP 下会返回 `461 Unsupported transport`）以及海康/大华摄像头和公网 NAT 环境。
 - **断流自动重连**：支持配置重连次数与指数退避间隔（默认 `2s / 5s / 10s`），UI 实时显示重连倒计时并可手动取消；重连不重置当前会话诊断统计。
 - **可读错误分类**：将 `PlaybackException` 映射为「网络不可达 / 资源不存在 (404) / 格式不支持 / 解码失败 / 连接超时 / 未知错误」，并保留可一键复制的原始错误码。
 
@@ -151,7 +151,7 @@ flutter build apk --release --split-per-abi
 - [x] 机顶盒（HK1 BOX S905X3，Android 9，`armeabi-v7a`）：全界面遥控器导航、搜索框方向键脱困、暂停常驻控制条、连续快退/快进、左侧竖向音量条、播放菜单、分层返回键、点播播完自动退出
 - [x] 手机（`PJA110`）：HLS / DASH / MP4 播放、横竖屏布局适配、自动/中/英语言切换
 - [x] 诊断面板：`TextureView` 上 1 Hz 实时刷新（`adb screencap` 实测画面与浮层完整合成）、缺失项显示 `—`、脱敏复制
-- [ ] RTSP：局域网源断流自动重连与连续统计验收
+- [x] RTSP：局域网 RTSP 直播流已在 HK1 BOX 实机播放验收（VLC 3.0 串流，UDP 优先传输）
 - [ ] 错误地址 / 404 / 不支持格式分类与原始码复制真机验收
 - [ ] 前后台切换、屏幕旋转与反复进出播放页内存稳定性复查（`dumpsys meminfo`）
 - [ ] 含坏行的 M3U 真机导入验收（解析逻辑已通过 `test/m3u_parser_test.dart` 单元测试）

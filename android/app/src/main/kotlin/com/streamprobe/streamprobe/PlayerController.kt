@@ -276,7 +276,10 @@ class PlayerController(private val appContext: Context) {
             "hls" -> HlsMediaSource.Factory(dataSourceFactory).createMediaSource(mediaItem)
             "dash" -> DashMediaSource.Factory(dataSourceFactory).createMediaSource(mediaItem)
             "rtsp" -> RtspMediaSource.Factory()
-                .setForceUseRtpTcp(true)
+                // Use UDP first (required by VLC RTSP server which rejects TCP with 461),
+                // and let Media3 automatically fall back to RTP-over-TCP when UDP is blocked by NAT.
+                .setForceUseRtpTcp(false)
+                .setTimeoutMs(4_000L)
                 .createMediaSource(mediaItem)
             "mp4" -> ProgressiveMediaSource.Factory(dataSourceFactory).createMediaSource(mediaItem)
             else -> DefaultMediaSourceFactory(dataSourceFactory).createMediaSource(mediaItem)
@@ -605,7 +608,22 @@ class PlayerController(private val appContext: Context) {
             null
         }
 
-        val bufferedDurationMs = max(0L, exo.bufferedPosition - exo.currentPosition)
+        val rawBufferedPos = exo.bufferedPosition
+        val rawCurrentPos = exo.currentPosition
+        val bufferedDurationMs: Long? = if (
+            rawBufferedPos == C.TIME_UNSET ||
+            rawBufferedPos == C.TIME_END_OF_SOURCE ||
+            rawBufferedPos < 0L ||
+            rawCurrentPos == C.TIME_UNSET ||
+            rawCurrentPos == C.TIME_END_OF_SOURCE ||
+            rawCurrentPos < 0L ||
+            exo.playbackState == Player.STATE_ENDED
+        ) {
+            null
+        } else {
+            val ahead = rawBufferedPos - rawCurrentPos
+            if (ahead in 0L..86_400_000L) ahead else null
+        }
         val activeBufferDelta = bufferingStartRealtimeMs?.let { max(0L, now - it) } ?: 0L
         val currentTotalBufferMs = totalBufferDurationMs + activeBufferDelta
 
