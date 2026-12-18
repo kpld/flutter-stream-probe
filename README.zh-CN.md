@@ -21,9 +21,9 @@
 |---|---|
 | ![TV Player Paused](docs/screenshots/tv_player_paused.png) | ![TV Player Menu](docs/screenshots/tv_player_menu.png) |
 
-| 添加流地址 | 导入 M3U | 设置（自动 / EN / 中文） |
-|---|---|---|
-| ![Add Stream](docs/screenshots/tv_add_stream.png) | ![Import M3U](docs/screenshots/tv_import_m3u.png) | ![Settings](docs/screenshots/tv_settings.png) |
+| 局域网 RTSP 实机播放（MediaMTX + FFmpeg → HK1 BOX） | 添加流地址 | 导入 M3U | 设置 |
+|---|---|---|---|
+| ![TV Player RTSP](docs/screenshots/tv_player_rtsp.png) | ![Add Stream](docs/screenshots/tv_add_stream.png) | ![Import M3U](docs/screenshots/tv_import_m3u.png) | ![Settings](docs/screenshots/tv_settings.png) |
 
 ---
 
@@ -151,7 +151,7 @@ flutter build apk --release --split-per-abi
 - [x] 机顶盒（HK1 BOX S905X3，Android 9，`armeabi-v7a`）：全界面遥控器导航、搜索框方向键脱困、暂停常驻控制条、连续快退/快进、左侧竖向音量条、播放菜单、分层返回键、点播播完自动退出
 - [x] 手机（`PJA110`）：HLS / DASH / MP4 播放、横竖屏布局适配、自动/中/英语言切换
 - [x] 诊断面板：`TextureView` 上 1 Hz 实时刷新（`adb screencap` 实测画面与浮层完整合成）、缺失项显示 `—`、脱敏复制
-- [x] RTSP：局域网 RTSP 直播流已在 HK1 BOX 实机播放验收（VLC 3.0 串流，UDP 优先传输）
+- [x] RTSP：局域网 RTSP 直播流已在 HK1 BOX 实机播放验收（MediaMTX + FFmpeg H.264/AAC 与 VLC 3.0 UDP 优先传输；正式签名无缝覆盖升级已验证）
 - [ ] 错误地址 / 404 / 不支持格式分类与原始码复制真机验收
 - [ ] 前后台切换、屏幕旋转与反复进出播放页内存稳定性复查（`dumpsys meminfo`）
 - [ ] 含坏行的 M3U 真机导入验收（解析逻辑已通过 `test/m3u_parser_test.dart` 单元测试）

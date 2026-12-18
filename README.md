@@ -21,9 +21,9 @@ Paste or import an **RTSP / HLS / DASH / MP4** stream URL to play it immediately
 |---|---|
 | ![TV Player Paused](docs/screenshots/tv_player_paused.png) | ![TV Player Menu](docs/screenshots/tv_player_menu.png) |
 
-| Add Stream | Import M3U | Settings (Auto / EN / 中文) |
-|---|---|---|
-| ![Add Stream](docs/screenshots/tv_add_stream.png) | ![Import M3U](docs/screenshots/tv_import_m3u.png) | ![Settings](docs/screenshots/tv_settings.png) |
+| LAN RTSP Playback (MediaMTX + FFmpeg → HK1 BOX) | Add Stream | Import M3U | Settings |
+|---|---|---|---|
+| ![TV Player RTSP](docs/screenshots/tv_player_rtsp.png) | ![Add Stream](docs/screenshots/tv_add_stream.png) | ![Import M3U](docs/screenshots/tv_import_m3u.png) | ![Settings](docs/screenshots/tv_settings.png) |
 
 ---
 
@@ -161,7 +161,7 @@ flutter build apk --release --split-per-abi
 - [x] Set-top box (HK1 BOX S905X3, Android 9, `armeabi-v7a`): full D-pad navigation, search field focus escape, play/pause with persistent pause controls, continuous seek, left vertical volume bar, player menu, layered back navigation, auto-exit on VOD end
 - [x] Phone (`PJA110`): HLS / DASH / MP4 playback, portrait & landscape layouts, Auto/EN/ZH localization
 - [x] Diagnostics HUD: live 1 Hz updates over `TextureView` (verified cleanly in `adb screencap`), `—` for unavailable fields, sanitized clipboard export
-- [x] RTSP: LAN RTSP live playback verified on HK1 BOX (VLC 3.0 RTSP server, UDP-first transport)
+- [x] RTSP: LAN RTSP live playback verified on HK1 BOX (MediaMTX + FFmpeg H.264/AAC & VLC 3.0 UDP-first; seamless release-signed overwrite upgrade verified)
 - [ ] Error handling: unreachable host / 404 / unsupported format category mapping & raw code copy
 - [ ] Background/foreground switch, rotation, and repeated player open/close memory check (`dumpsys meminfo`)
 - [ ] M3U import with malformed lines on device (unit-tested in `test/m3u_parser_test.dart`)

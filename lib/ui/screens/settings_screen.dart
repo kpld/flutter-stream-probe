@@ -197,7 +197,7 @@ class SettingsScreen extends StatelessWidget {
                   const ListTile(
                     leading: Icon(Icons.info_outline_rounded),
                     title: Text('StreamProbe'),
-                    subtitle: Text('v1.0.0 · Flutter + Native Android Media3'),
+                    subtitle: Text('v1.0.1 · Flutter + Native Android Media3'),
                   ),
                   ListTile(
                     leading: const Icon(Icons.description_outlined),
@@ -206,7 +206,7 @@ class SettingsScreen extends StatelessWidget {
                       showLicensePage(
                         context: context,
                         applicationName: 'StreamProbe',
-                        applicationVersion: '1.0.0',
+                        applicationVersion: '1.0.1',
                       );
                     },
                   ),
